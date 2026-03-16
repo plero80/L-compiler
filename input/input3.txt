@@ -1,0 +1,40 @@
+string x := "hellox";
+string y := "helloy";
+string c := "helloc";
+
+class dad {
+    int x;
+
+    int age(){
+        return 50;
+    }
+
+    int parent(){
+        return 5;
+    }
+}
+
+class son extends dad {
+    int y;
+
+    int age(){
+        return y;
+    }
+
+    int game(){
+        return 10;
+    }
+}
+
+int f(int x){
+
+    int z := x + 2;
+    return z;
+}
+
+void main()
+{
+    son y := new son;
+    y.x := 5;
+    string x := "hellolocalx";
+}

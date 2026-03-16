@@ -1,0 +1,7 @@
+string name1 := "alona";
+string name2 := "bella";
+
+void main(){
+
+    PrintString(name1 + "and" + name2);
+}
