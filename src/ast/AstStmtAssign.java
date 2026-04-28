@@ -9,7 +9,7 @@ public class AstStmtAssign extends AstStmt {
                          int line, int column) {
         super(line, column);
 
-        System.out.print("====================== stmt -> var ASSIGN exp SEMICOLON\n");
+        //System.out.print("====================== stmt -> var ASSIGN exp SEMICOLON\n");
 
         this.var = var;
         this.exp = exp;
@@ -17,7 +17,7 @@ public class AstStmtAssign extends AstStmt {
 
     @Override
     public void printMe() {
-        System.out.print("AST NODE ASSIGN STMT\n");
+        //System.out.print("AST NODE ASSIGN STMT\n");
 
         if (var != null) var.printMe();
         if (exp != null) exp.printMe();

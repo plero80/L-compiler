@@ -8,14 +8,14 @@ public class AstStmtVarDec extends AstStmt {
                          int line, int column) {
         super(line, column);
 
-        System.out.format("====================== stmt -> varDec\n");
+        //System.out.format("====================== stmt -> varDec\n");
 
         this.varDec = varDec;
     }
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE STMT VAR DEC\n");
+        //System.out.format("AST NODE STMT VAR DEC\n");
 
         if (varDec != null) varDec.printMe();
 

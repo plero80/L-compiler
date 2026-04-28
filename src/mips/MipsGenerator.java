@@ -56,13 +56,9 @@ public class MipsGenerator
 
 	// PrintString
 	public void printString(Temp t){
-		int idx=t.getSerialNumber();
 		fileWriter.format("\tmove $a0, $t%d\n",t.getSerialNumber());
 		fileWriter.format("\tli $v0, 4\n");
 		fileWriter.format("\tsyscall\n");
-		fileWriter.format("\tli $a0,32\n");
-		fileWriter.format("\tli $v0,11\n");
-		fileWriter.format("\tsyscall\n");	
 	}
 
 	
@@ -443,8 +439,8 @@ public class MipsGenerator
 							"\tsubu $sp, $sp, 4\r\n" + 
 							"\tsw $t9, 0($sp)\n");
 		fileWriter.format("\tsubu $sp, $sp, %d\n", size);
-		
-	}	
+		fileWriter.format("\tli $v0, 0\n");
+	}
 
 	public void epilogue()
 	{
@@ -511,6 +507,9 @@ public class MipsGenerator
 		fileWriter.format("\taddiu $s0, $s0, 1\n");
 		fileWriter.format("\tsll $s0, $s0, 2\n");
 
+		// save length before sbrk overwrites dst register (dst may equal ilen)
+		fileWriter.format("\tmove $s1, $t%d\n", ilen);
+
 		// syscall sbrk
 		fileWriter.format("\tli $v0, 9\n");
 		fileWriter.format("\tmove $a0, $s0\n");
@@ -518,7 +517,6 @@ public class MipsGenerator
 		fileWriter.format("\tmove $t%d, $v0\n", dst);
 
 		// store logical length at offset 0
-		fileWriter.format("\tmove $s1, $t%d\n", ilen);
 		fileWriter.format("\tsw $s1, 0($t%d)\n", dst);
 	}
 
@@ -649,17 +647,12 @@ public class MipsGenerator
 		int i2 =oprnd2.getSerialNumber();
 		int dstidx=dst.getSerialNumber();
 
-		
 		// Check division with zero:
 		division_with_zero_check(i2);
 
-
+		// MIPS div truncates toward zero, which matches the language spec
 		fileWriter.format("\tdiv $t%d, $t%d\n",i1,i2);
 		fileWriter.format("\tmflo $t%d\n",dstidx);
-
-		// Bounded checks: 
-		//bound_check(dstidx);
-		
 	}
 
 	public void mul(Temp dst, Temp oprnd1, Temp oprnd2)
@@ -811,17 +804,21 @@ public class MipsGenerator
 
 
 	public void resetFile() {
-    try {
-        if (fileWriter != null) fileWriter.close();
-        fileWriter = new PrintWriter("./output/MIPS.txt"); 
-        fileWriter.print(".data\n");
-        fileWriter.print("string_access_violation: .asciiz \"Access Violation\"\n");
-        fileWriter.print("string_illegal_div_by_0: .asciiz \"Illegal Division By Zero\"\n");
-        fileWriter.print("string_invalid_ptr_dref: .asciiz \"Invalid Pointer Dereference\"\n");
-    } catch (Exception e) {
-        e.printStackTrace();
+        resetFile("./output/MIPS.txt");
     }
-}
+
+	public void resetFile(String outputPath) {
+        try {
+            if (fileWriter != null) fileWriter.close();
+            fileWriter = new PrintWriter(outputPath);
+            fileWriter.print(".data\n");
+            fileWriter.print("string_access_violation: .asciiz \"Access Violation\"\n");
+            fileWriter.print("string_illegal_div_by_0: .asciiz \"Illegal Division By Zero\"\n");
+            fileWriter.print("string_invalid_ptr_dref: .asciiz \"Invalid Pointer Dereference\"\n");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 
 	

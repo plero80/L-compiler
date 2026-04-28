@@ -12,9 +12,9 @@ public class AstVarDec extends AstDec {
         super(line, column);
 
         if (init == null) {
-            System.out.format("====================== varDec -> type ID SEMICOLON\n");
+            //System.out.format("====================== varDec -> type ID SEMICOLON\n");
         } else {
-            System.out.format("====================== varDec -> type ID ASSIGN exp SEMICOLON\n");
+            //System.out.format("====================== varDec -> type ID ASSIGN exp SEMICOLON\n");
         }
 
         this.type = type;
@@ -25,7 +25,7 @@ public class AstVarDec extends AstDec {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE VAR DEC\n");
+        //System.out.format("AST NODE VAR DEC\n");
 
         if (type != null) type.printMe();
         if (init != null) init.printMe();

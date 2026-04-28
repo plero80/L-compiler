@@ -9,9 +9,9 @@ public class AstStmtReturn extends AstStmt {
         super(line, column);
 
         if (exp != null) {
-            System.out.format("====================== stmt -> RETURN exp SEMICOLON\n");
+            //System.out.format("====================== stmt -> RETURN exp SEMICOLON\n");
         } else {
-            System.out.format("====================== stmt -> RETURN SEMICOLON\n");
+            //System.out.format("====================== stmt -> RETURN SEMICOLON\n");
         }
 
         this.exp = exp;
@@ -19,7 +19,7 @@ public class AstStmtReturn extends AstStmt {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE STMT RETURN\n");
+        //System.out.format("AST NODE STMT RETURN\n");
 
         if (exp != null) exp.printMe();
 

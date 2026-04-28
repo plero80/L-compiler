@@ -8,9 +8,9 @@ public class AstExpList extends AstNode {
         super(line, column);
 
         if (tail != null) {
-            System.out.format("====================== expList -> exp COMMA expList\n");
+            //System.out.format("====================== expList -> exp COMMA expList\n");
         } else {
-            System.out.format("====================== expList -> exp\n");
+            //System.out.format("====================== expList -> exp\n");
         }
 
         this.head = head;
@@ -19,7 +19,7 @@ public class AstExpList extends AstNode {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE EXP LIST\n");
+        //System.out.format("AST NODE EXP LIST\n");
 
         AstGraphviz.getInstance().logNode(
                 serialNumber,

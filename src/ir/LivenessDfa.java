@@ -336,6 +336,45 @@ public final class LivenessDfa
             return new State(temps);
         }
 
+        if (cmd instanceof IrCommandPrintString)
+        {
+            IrCommandPrintString p = (IrCommandPrintString) cmd;
+            temps.add(p.t); // USE printed temp
+            return new State(temps);
+        }
+
+        // ===== String binary ops =====
+        if (cmd instanceof IrCommandBinopEqStrings)
+        {
+            IrCommandBinopEqStrings b = (IrCommandBinopEqStrings) cmd;
+            setBy2Args(temps, b.dst, b.t1, b.t2);
+            return new State(temps);
+        }
+
+        if (cmd instanceof IrCommandBinopAddStrings)
+        {
+            IrCommandBinopAddStrings b = (IrCommandBinopAddStrings) cmd;
+            setBy2Args(temps, b.dst, b.t1, b.t2);
+            return new State(temps);
+        }
+
+        // ===== Field set =====
+        if (cmd instanceof IrCommandFieldSet)
+        {
+            IrCommandFieldSet f = (IrCommandFieldSet) cmd;
+            temps.add(f.obj); // USE object
+            temps.add(f.val); // USE value
+            return new State(temps);
+        }
+
+        // ===== Array bounds check =====
+        if (cmd instanceof IrCommandCheckArrayAccess)
+        {
+            IrCommandCheckArrayAccess c = (IrCommandCheckArrayAccess) cmd;
+            temps.add(c.t); // USE array pointer
+            return new State(temps);
+        }
+
         // Default conservative behavior: no extra uses/defs
         return new State(temps);
     }

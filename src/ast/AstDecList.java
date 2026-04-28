@@ -9,9 +9,9 @@ public class AstDecList extends AstNode {
         super(line, column);
 
         if (tail != null) {
-            System.out.format("====================== decList -> dec decList\n");
+            //System.out.format("====================== decList -> dec decList\n");
         } else {
-            System.out.format("====================== decList -> dec\n");
+            //System.out.format("====================== decList -> dec\n");
         }
 
         this.head = head;
@@ -20,7 +20,7 @@ public class AstDecList extends AstNode {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE DEC LIST\n");
+        //System.out.format("AST NODE DEC LIST\n");
 
         AstGraphviz.getInstance().logNode(
                 serialNumber,

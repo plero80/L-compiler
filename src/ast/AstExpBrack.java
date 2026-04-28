@@ -7,14 +7,14 @@ public class AstExpBrack extends AstExp {
     public AstExpBrack(AstExp exp, int line, int column) {
         super(line, column);
 
-        System.out.format("====================== exp -> LPAREN exp RPAREN\n");
+        //System.out.format("====================== exp -> LPAREN exp RPAREN\n");
 
         this.exp = exp;
     }
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE BRACK EXP\n");
+        //System.out.format("AST NODE BRACK EXP\n");
 
         if (exp != null) exp.printMe();
 

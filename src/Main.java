@@ -38,7 +38,11 @@ public class Main {
 
             SymbolTable map = SymbolTable.getInstance();
             Visitor visit = new Visitor(map);
-            visit.visit(root);
+            int semanticResult = visit.visit(root);
+            if (semanticResult != Result.SUCCESS) {
+                writeError(outputFileName, "ERROR(" + (semanticResult + 1) + ")");
+                return;
+            }
 
             Ir.getInstance().clear();
             IrGenVisitor irGen = new IrGenVisitor(map);
@@ -47,6 +51,7 @@ public class Main {
             Ra RegisterAllocator = new Ra();
             RegisterAllocator.allocate(LivenessDfa.analyze(Cfg.buildFromIr(Ir.getInstance())));
 
+            MipsGenerator.getInstance().resetFile(outputFileName);
             MipsVisitor mipsvisit = new MipsVisitor(Ir.getInstance(),irGen);
             mipsvisit.generate();
             MipsGenerator.getInstance().finalizeFile();
@@ -55,6 +60,12 @@ public class Main {
             writeError(outputFileName, "ERROR");
         } catch (SyntaxError e) {
             writeError(outputFileName, "ERROR(" + e.line + ")");
+        } catch (RuntimeException e) {
+            if (e.getMessage() != null && e.getMessage().contains("Register Allocation FAILED")) {
+                writeError(outputFileName, "Register Allocation Failed");
+            } else {
+                writeError(outputFileName, "ERROR");
+            }
         } catch (Exception e) {
             writeError(outputFileName, "ERROR");
         }

@@ -10,13 +10,13 @@ public class AstCallExp extends AstExp {
         super(line, column);
 
         if (obj != null && args != null) {
-            System.out.format("====================== callExp -> var DOT ID LPAREN args RPAREN\n");
+            //System.out.format("====================== callExp -> var DOT ID LPAREN args RPAREN\n");
         } else if (obj == null && args != null) {
-            System.out.format("====================== callExp -> ID LPAREN args RPAREN\n");
+            //System.out.format("====================== callExp -> ID LPAREN args RPAREN\n");
         } else if (obj != null) {
-            System.out.format("====================== callExp -> var DOT ID LPAREN RPAREN\n");
+            //System.out.format("====================== callExp -> var DOT ID LPAREN RPAREN\n");
         } else {
-            System.out.format("====================== callExp -> ID LPAREN RPAREN\n");
+            //System.out.format("====================== callExp -> ID LPAREN RPAREN\n");
         }
 
         this.obj = obj;
@@ -26,7 +26,7 @@ public class AstCallExp extends AstExp {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE CALL EXP\n");
+        //System.out.format("AST NODE CALL EXP\n");
 
         if (obj != null)  obj.printMe();
         if (args != null) args.printMe();

@@ -26,7 +26,7 @@ public class AstExpBinop extends AstExp {
                        int column) {
         super(line, column);
 
-        System.out.print("====================== exp -> exp BINOP exp\n");
+        //System.out.print("====================== exp -> exp BINOP exp\n");
 
         this.left  = left;
         this.right = right;
@@ -35,7 +35,7 @@ public class AstExpBinop extends AstExp {
 
     @Override
     public void printMe() {
-        System.out.print("AST NODE BINOP EXP\n");
+        //System.out.print("AST NODE BINOP EXP\n");
 
         if (left  != null) left.printMe();
         if (right != null) right.printMe();

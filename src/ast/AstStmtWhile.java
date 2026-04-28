@@ -10,7 +10,7 @@ public class AstStmtWhile extends AstStmt {
                         int line, int column) {
         super(line, column);
 
-        System.out.format("====================== stmtWhile -> WHILE LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
+        //System.out.format("====================== stmtWhile -> WHILE LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
 
         this.cond = cond;
         this.body = body;
@@ -18,7 +18,7 @@ public class AstStmtWhile extends AstStmt {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE STMT WHILE\n");
+        //System.out.format("AST NODE STMT WHILE\n");
 
         AstGraphviz.getInstance().logNode(
             serialNumber,

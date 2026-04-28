@@ -13,9 +13,9 @@ public class AstStmtList extends AstNode {
         super(line, column);
 
         if (tail != null) {
-            System.out.print("====================== stmts -> stmt stmts\n");
+            //System.out.print("====================== stmts -> stmt stmts\n");
         } else {
-            System.out.print("====================== stmts -> stmt      \n");
+            //System.out.print("====================== stmts -> stmt      \n");
         }
 
         this.head = head;
@@ -24,7 +24,7 @@ public class AstStmtList extends AstNode {
 
     @Override
     public void printMe() {
-        System.out.print("AST NODE STMT LIST\n");
+        //System.out.print("AST NODE STMT LIST\n");
 
         if (head != null) head.printMe();
         if (tail != null) tail.printMe();

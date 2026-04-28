@@ -16,9 +16,9 @@ public class AstTypeList extends AstNode {
         super(line, column);
 
         if (tail != null) {
-            System.out.format("====================== typelist -> type ID COMMA typelist\n");
+            //System.out.format("====================== typelist -> type ID COMMA typelist\n");
         } else {
-            System.out.format("====================== typelist -> type ID\n");
+            //System.out.format("====================== typelist -> type ID\n");
         }
 
         this.head = head;
@@ -29,7 +29,7 @@ public class AstTypeList extends AstNode {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE TYPE LIST\n");
+        //System.out.format("AST NODE TYPE LIST\n");
 
         AstGraphviz.getInstance().logNode(
                 serialNumber,

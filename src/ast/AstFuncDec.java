@@ -17,7 +17,7 @@ public class AstFuncDec extends AstDec {
                       int column) {
         super(line, column);
 
-        System.out.format("====================== funcdec -> type ID LPAREN typelist RPAREN stmtlist\n");
+        //System.out.format("====================== funcdec -> type ID LPAREN typelist RPAREN stmtlist\n");
 
         this.returnType = returnType;
         this.name = name;
@@ -28,7 +28,7 @@ public class AstFuncDec extends AstDec {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE FUNC DEC\n");
+        //System.out.format("AST NODE FUNC DEC\n");
 
         if (returnType != null) returnType.printMe();
         if (params != null)     params.printMe();

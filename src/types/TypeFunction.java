@@ -17,6 +17,14 @@ public class TypeFunction extends Type
 		this.params = params;
 		this.offset_generator = new SymbolFunc();
 	}
+
+	public TypeFunction(Type returnType, String name, TypeList params, boolean isMethod)
+	{
+		this.name = name;
+		this.returnType = returnType;
+		this.params = params;
+		this.offset_generator = new SymbolFunc(isMethod);
+	}
 	@Override
 	public boolean isFunction(){ return true;}
 }

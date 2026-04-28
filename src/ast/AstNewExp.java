@@ -12,9 +12,9 @@ public class AstNewExp extends AstExp {
         super(line, column);
 
         if (exp == null) {
-            System.out.format("====================== newExp -> NEW type\n");
+            //System.out.format("====================== newExp -> NEW type\n");
         } else {
-            System.out.format("====================== newExp -> NEW type LBRACK exp RBRACK\n");
+            //System.out.format("====================== newExp -> NEW type LBRACK exp RBRACK\n");
         }
 
         this.type = type;
@@ -24,9 +24,9 @@ public class AstNewExp extends AstExp {
     @Override
     public void printMe() {
         if (exp == null) {
-            System.out.format("AST NODE NEW TYPE\n");
+            //System.out.format("AST NODE NEW TYPE\n");
         } else {
-            System.out.format("AST NODE NEW TYPE LBRACK exp RBRACK\n");
+            //System.out.format("AST NODE NEW TYPE LBRACK exp RBRACK\n");
         }
 
         if (type != null) type.printMe();

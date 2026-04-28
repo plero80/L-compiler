@@ -12,7 +12,7 @@ public class AstVarSubscript extends AstVar {
                         ) {
         super(line, column);
 
-        System.out.print("====================== var -> var [ exp ]\n");
+        //System.out.print("====================== var -> var [ exp ]\n");
 
         this.var = var;
         this.subscript = subscript;
@@ -20,7 +20,7 @@ public class AstVarSubscript extends AstVar {
 
     @Override
     public void printMe() {
-        System.out.print("AST NODE SUBSCRIPT VAR\n");
+        //System.out.print("AST NODE SUBSCRIPT VAR\n");
 
         if (var != null) var.printMe();
         if (subscript != null) subscript.printMe();

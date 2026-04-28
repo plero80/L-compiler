@@ -356,13 +356,13 @@ public final class IrGenVisitor
 
         if (s instanceof AstStmtAssign) {
             AstStmtAssign a = (AstStmtAssign) s;
-            Temp rhs = genExp(a.exp);
 
             if (a.var instanceof AstVarSimple) {
                 AstVarSimple vs = (AstVarSimple) a.var;
 
                 String key = lookupVarKeyNullable(vs.name);
                 if (key != null) {
+                    Temp rhs = genExp(a.exp);
                     ir.AddIrCommand(new IrCommandStore(key, rhs));
                     return;
                 }
@@ -376,6 +376,7 @@ public final class IrGenVisitor
                     Temp addr = tf.getFreshTemp();
                     ir.AddIrCommand(new IrCommandBinopAddIntegers(addr, thisPtr, off));
 
+                    Temp rhs = genExp(a.exp);
                     ir.AddIrCommand(new IrCommandStoreField(addr, rhs, 0));
                     return;
                 }
@@ -395,6 +396,7 @@ public final class IrGenVisitor
                 Temp addr = tf.getFreshTemp();
                 ir.AddIrCommand(new IrCommandBinopAddIntegers(addr, obj, off));
 
+                Temp rhs = genExp(a.exp);
                 ir.AddIrCommand(new IrCommandStoreField(addr, rhs, 0));
                 return;
             }
@@ -407,6 +409,8 @@ public final class IrGenVisitor
                 Temp addr = tf.getFreshTemp();
 
                 ir.AddIrCommand(new IrCommandArrayElemAddress(addr, arr, idx));
+
+                Temp rhs = genExp(a.exp);
                 ir.AddIrCommand(new IrCommandStoreField(addr, rhs, 0));
                 return;
             }

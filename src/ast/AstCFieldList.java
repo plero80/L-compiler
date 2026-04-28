@@ -8,9 +8,9 @@ public class AstCFieldList extends AstNode {
         super(line, column);
 
         if (tail == null) {
-            System.out.format("====================== cFieldList -> cField\n");
+            //System.out.format("====================== cFieldList -> cField\n");
         } else {
-            System.out.format("====================== cFieldList -> cField cFieldList\n");
+            //System.out.format("====================== cFieldList -> cField cFieldList\n");
         }
 
         this.head = head;
@@ -19,7 +19,7 @@ public class AstCFieldList extends AstNode {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE C FIELD LIST\n");
+        //System.out.format("AST NODE C FIELD LIST\n");
 
         AstGraphviz.getInstance().logNode(
                 serialNumber,

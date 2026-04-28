@@ -6,14 +6,14 @@ public class AstExpInt extends AstExp {
     public AstExpInt(int value, int line, int column) {
         super(line, column);
 
-        System.out.format("====================== exp -> INT( %d )\n", value);
+        //System.out.format("====================== exp -> INT( %d )\n", value);
 
         this.value = value;
     }
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE INT( %d )\n", value);
+        //System.out.format("AST NODE INT( %d )\n", value);
 
         AstGraphviz.getInstance().logNode(
                 serialNumber,

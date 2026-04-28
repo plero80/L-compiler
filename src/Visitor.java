@@ -1017,7 +1017,7 @@ public final class Visitor {
                     params = appendTypeList(params, pt);
                 }
 
-                TypeFunction methodType = new TypeFunction(retType, fd.name, params);
+                TypeFunction methodType = new TypeFunction(retType, fd.name, params, true);
 
                 if (!notOvershadowing(cls, methodType)) { cleanupClassScope(prevClass); return fd.line; }
                 if (!notOverloading(cls, methodType))   { cleanupClassScope(prevClass); return fd.line; }

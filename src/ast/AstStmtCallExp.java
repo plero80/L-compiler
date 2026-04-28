@@ -10,14 +10,14 @@ public class AstStmtCallExp extends AstStmt {
                         ) {
         super(line, column);
 
-        System.out.format("====================== stmt -> callExp SEMICOLON\n");
+        //System.out.format("====================== stmt -> callExp SEMICOLON\n");
 
         this.callExp = callExp;
     }
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE STMT CALL EXP SEMICOLON\n");
+        //System.out.format("AST NODE STMT CALL EXP SEMICOLON\n");
 
         if (callExp != null) callExp.printMe();
 

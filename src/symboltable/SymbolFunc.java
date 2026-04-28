@@ -13,6 +13,12 @@ public class SymbolFunc {
         this.count_param_offset = 8;
     }
 
+    public SymbolFunc(boolean isMethod){
+        this.count_local_offset = -44;
+        // methods have 'this' at 8($fp), so real params start at 12
+        this.count_param_offset = isMethod ? 12 : 8;
+    }
+
     public int getOffsetLocal(){
         int offset = count_local_offset;
         count_local_offset -= 4;

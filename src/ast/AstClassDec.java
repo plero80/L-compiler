@@ -12,9 +12,9 @@ public class AstClassDec extends AstDec {
         super(line, column);
 
         if (ParentName != null) {
-            System.out.format("====================== classDec -> CLASS ID EXTENDS ID LBRACE cField cFieldList RBRACE\n");
+            //System.out.format("====================== classDec -> CLASS ID EXTENDS ID LBRACE cField cFieldList RBRACE\n");
         } else {
-            System.out.format("====================== classDec -> CLASS ID LBRACE cField cFieldList RBRACE\n");
+            //System.out.format("====================== classDec -> CLASS ID LBRACE cField cFieldList RBRACE\n");
         }
 
         this.name = name;
@@ -25,7 +25,7 @@ public class AstClassDec extends AstDec {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE CLASS DEC(%s)\n", name);
+        //System.out.format("AST NODE CLASS DEC(%s)\n", name);
 
         String label =
                 (ParentName == null)

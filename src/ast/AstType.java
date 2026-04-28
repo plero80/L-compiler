@@ -23,22 +23,22 @@ public class AstType extends AstNode {
         if (kind != null) {
             switch (kind) {
                 case INT:
-                    System.out.format("====================== type -> TYPE_INT\n");
+                    //System.out.format("====================== type -> TYPE_INT\n");
                     tn = "int";
                     break;
 
                 case STRING:
-                    System.out.format("====================== type -> TYPE_STRING\n");
+                    //System.out.format("====================== type -> TYPE_STRING\n");
                     tn = "string";
                     break;
 
                 case VOID:
-                    System.out.format("====================== type -> TYPE_VOID\n");
+                    //System.out.format("====================== type -> TYPE_VOID\n");
                     tn = "void";
                     break;
 
                 case ID:
-                    System.out.format("====================== type -> ID( %s )\n", name);
+                    //System.out.format("====================== type -> ID( %s )\n", name);
                     tn = name; // more useful than "name"
                     break;
 
@@ -54,36 +54,36 @@ public class AstType extends AstNode {
     @Override
     public void printMe() {
         if (kind == null) {
-            System.out.format("AST NODE TYPE UNKNOWN\n");
+            //System.out.format("AST NODE TYPE UNKNOWN\n");
             AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nUNKNOWN\n");
             return;
         }
 
         switch (kind) {
             case INT:
-                System.out.format("AST NODE TYPE_INT\n");
+                //System.out.format("AST NODE TYPE_INT\n");
                 AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nINT\n");
                 break;
 
             case STRING:
-                System.out.format("AST NODE TYPE_STRING\n");
+                //System.out.format("AST NODE TYPE_STRING\n");
                 AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nSTRING\n");
                 break;
 
             case VOID:
-                System.out.format("AST NODE TYPE_VOID\n");
+                //System.out.format("AST NODE TYPE_VOID\n");
                 AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nVOID\n");
                 break;
 
             case ID:
-                System.out.format("AST NODE TYPE ID( %s )\n", name);
+                //System.out.format("AST NODE TYPE ID( %s )\n", name);
                 AstGraphviz.getInstance().logNode(
                         serialNumber,
                         String.format("TYPE\nID\n(%s)", name));
                 break;
 
             default:
-                System.out.format("AST NODE TYPE UNKNOWN\n");
+                //System.out.format("AST NODE TYPE UNKNOWN\n");
                 AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nUNKNOWN\n");
                 break;
         }

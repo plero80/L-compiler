@@ -13,9 +13,9 @@ public class AstStmtIf extends AstStmt {
         super(line, column);
 
         if (body_optinal != null) {
-            System.out.format("====================== stmtIf -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE ELSE LBRACE stmtList RBRACE\n");
+            //System.out.format("====================== stmtIf -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE ELSE LBRACE stmtList RBRACE\n");
         } else {
-            System.out.format("====================== stmtIf -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
+            //System.out.format("====================== stmtIf -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
         }
 
         this.cond = cond;
@@ -25,7 +25,7 @@ public class AstStmtIf extends AstStmt {
 
     @Override
     public void printMe() {
-        System.out.format("AST NODE STMT IF\n");
+        //System.out.format("AST NODE STMT IF\n");
 
         AstGraphviz.getInstance().logNode(
             serialNumber,

@@ -9,7 +9,7 @@ public class AstVarField extends AstVar {
                        int line, int column) {
         super(line, column);
 
-        System.out.format("====================== var -> var DOT ID( %s )\n", fieldName);
+        //System.out.format("====================== var -> var DOT ID( %s )\n", fieldName);
 
         this.var = var;
         this.fieldName = fieldName;
@@ -17,10 +17,10 @@ public class AstVarField extends AstVar {
 
     @Override
     public void printMe() {
-        System.out.print("AST NODE FIELD VAR\n");
+        //System.out.print("AST NODE FIELD VAR\n");
 
         if (var != null) var.printMe();
-        System.out.format("FIELD NAME( %s )\n", fieldName);
+        //System.out.format("FIELD NAME( %s )\n", fieldName);
 
         AstGraphviz.getInstance().logNode(
                 serialNumber,
